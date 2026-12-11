@@ -178,15 +178,20 @@ def process_farmer_message(message, dialogue):
         rainfall=dialogue.state["rainfall"]
     )
 
+
     return (
         f"Irrigation Assessment Complete!\n\n"
         f"Crop: {result['crop']}\n"
         f"Soil Moisture: {result['soil_moisture']}%\n"
         f"Temperature: {result['temperature']}°C\n"
         f"Expected Rainfall: {result['expected_rainfall']} mm\n\n"
+        f"Mock Weather Forecast: {result['mock_weather_forecast']}\n\n"
         f"Decision: {result['decision']}\n"
+        f"Suggested Irrigation Time: {result['suggested_time']}\n"
         f"Reason: {result['reason']}"
     )
+
+
 
 
 # --------------------------------------------------
