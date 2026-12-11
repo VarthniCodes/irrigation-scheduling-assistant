@@ -1,3 +1,4 @@
+"""Tests for the irrigation chatbot dialogue flow."""
 
 import unittest
 
@@ -13,10 +14,12 @@ class TestChatbot(unittest.TestCase):
     """Tests the conversational flow of the irrigation chatbot."""
 
     def setUp(self):
+        """Create an isolated dialogue state for each test."""
         self.dialogue = DialogueManager()
 
     # Test 1: Chatbot asks for missing information
     def test_initial_question(self):
+        """Verify that a crop-only message requests soil moisture next."""
 
         response = process_farmer_message(
             "I am growing rice",
@@ -30,6 +33,7 @@ class TestChatbot(unittest.TestCase):
 
     # Test 2: Chatbot collects all four inputs
     def test_complete_conversation(self):
+        """Verify that the dialogue collects inputs and completes an assessment."""
 
         process_farmer_message(
             "I am growing rice",
@@ -62,6 +66,7 @@ class TestChatbot(unittest.TestCase):
 
     # Test 3: Chatbot maintains conversation state
     def test_dialogue_state(self):
+        """Verify that collected entities remain available during the conversation."""
 
         process_farmer_message(
             "I am growing rice",
@@ -85,6 +90,7 @@ class TestChatbot(unittest.TestCase):
 
     # Test 4: Chatbot reset functionality
     def test_reset_conversation(self):
+        """Verify that reset clears dialogue state and confirms a fresh session."""
 
         self.dialogue.update_state({
             "crop": "Rice",
