@@ -36,29 +36,68 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+/* Main application background */
 .stApp {
     background-color: #F6F8F5;
 }
 
+/* Sidebar background */
 [data-testid="stSidebar"] {
     background-color: #173F35;
 }
 
-[data-testid="stSidebar"] * {
+/* Sidebar text */
+[data-testid="stSidebar"] {
+    color: white;
+}
+
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stMarkdown,
+[data-testid="stSidebar"] .stCaption {
     color: white !important;
 }
 
+/* New Conversation button */
+[data-testid="stSidebar"] .stButton > button {
+    background-color: #F4F7F4 !important;
+    color: #173F35 !important;
+    -webkit-text-fill-color: #173F35 !important;
+    border: 1px solid #DDE8DD !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+/* Force button text and inner elements to use dark green */
+[data-testid="stSidebar"] .stButton > button *,
+[data-testid="stSidebar"] .stButton > button p,
+[data-testid="stSidebar"] .stButton > button span,
+[data-testid="stSidebar"] .stButton > button div {
+    color: #173F35 !important;
+    -webkit-text-fill-color: #173F35 !important;
+    font-weight: 600 !important;
+}
+
+/* Button hover effect */
+[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #DCE9DF !important;
+    border-color: #A9C4AE !important;
+    color: #173F35 !important;
+}
+
+/* Main page title */
 .main-title {
     color: #173F35;
     font-size: 32px;
     font-weight: 700;
 }
 
+/* Subtitle */
 .subtitle {
     color: #68776D;
     font-size: 15px;
 }
 
+/* Welcome card */
 .welcome-card {
     background: white;
     padding: 28px;
@@ -67,6 +106,7 @@ st.markdown("""
     margin-bottom: 22px;
 }
 
+/* Irrigation assessment card */
 .assessment-card {
     background: white;
     border: 1px solid #DDE8DD;
@@ -76,18 +116,21 @@ st.markdown("""
     margin-bottom: 15px;
 }
 
+/* Assessment result */
 .result-title {
     color: #173F35;
     font-size: 22px;
     font-weight: 700;
 }
 
+/* Assessment explanation */
 .result-reason {
     color: #52645A;
     font-size: 15px;
     line-height: 1.6;
 }
 
+/* Chat messages */
 .stChatMessage {
     background-color: white;
     border-radius: 12px;
@@ -96,6 +139,7 @@ st.markdown("""
 
 </style>
 """, unsafe_allow_html=True)
+
 
 # --------------------------------------------------
 # SESSION STATE
@@ -167,7 +211,11 @@ with st.sidebar:
 
     st.markdown("---")
 
-    if st.button("＋ New Conversation", use_container_width=True):
+    if st.button(
+        "＋ New Conversation",
+        use_container_width=True,
+        key="new_conversation"
+    ):
 
         reset_conversation(st.session_state.dialogue)
         st.session_state.messages = []
