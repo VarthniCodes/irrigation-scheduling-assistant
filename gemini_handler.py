@@ -1,3 +1,9 @@
+"""Extract and normalize irrigation-related information using Gemini.
+
+Identifies farmer intent and explicitly stated crop, soil moisture,
+temperature, and rainfall details. Requires the GEMINI_API_KEY
+environment variable to be set before the module is imported.
+"""
 
 import os
 import json
