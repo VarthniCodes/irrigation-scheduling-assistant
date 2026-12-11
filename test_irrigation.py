@@ -104,6 +104,37 @@ class TestIrrigationEngine(unittest.TestCase):
         })
 
         self.assertTrue(is_valid)
+        
+    # Test 9: Mock weather forecast is generated
+    def test_mock_weather_forecast(self):
+
+        result = irrigation_decision(
+            soil_moisture=25,
+            crop="Rice",
+            temperature=32,
+            rainfall=10
+        )
+
+        self.assertIn(
+            "Simulated forecast",
+            result["mock_weather_forecast"]
+        )
+
+    # Test 10: Suggested irrigation time is generated
+    def test_suggested_irrigation_time(self):
+
+        result = irrigation_decision(
+            soil_moisture=25,
+            crop="Rice",
+            temperature=32,
+            rainfall=10
+        )
+
+        self.assertEqual(
+            result["suggested_time"],
+            "5:00 AM – 7:00 AM"
+        )
+
 
 
 if __name__ == "__main__":
