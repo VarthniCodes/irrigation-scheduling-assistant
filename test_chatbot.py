@@ -1,6 +1,7 @@
 
 import unittest
 
+# Unit tests for dialogue state and farmer message processing.
 from chatbot import (
     DialogueManager,
     process_farmer_message,
@@ -9,6 +10,7 @@ from chatbot import (
 
 
 class TestChatbot(unittest.TestCase):
+    """Tests the conversational flow of the irrigation chatbot."""
 
     def setUp(self):
         self.dialogue = DialogueManager()

@@ -1,11 +1,13 @@
 
 import unittest
 
+# Unit tests for irrigation decisions and entity validation.
 from irrigation_engine import irrigation_decision
 from validation import validate_entities
 
 
 class TestIrrigationEngine(unittest.TestCase):
+    """Tests threshold decisions, validation, forecasts, and scheduling."""
 
     # Test 1: Low soil moisture and low rainfall
     def test_irrigation_required(self):
