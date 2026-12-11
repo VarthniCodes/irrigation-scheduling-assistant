@@ -44,13 +44,10 @@ st.markdown("""
 /* Sidebar background */
 [data-testid="stSidebar"] {
     background-color: #173F35;
-}
-
-/* Sidebar text */
-[data-testid="stSidebar"] {
     color: white;
 }
 
+/* Sidebar text */
 [data-testid="stSidebar"] label,
 [data-testid="stSidebar"] .stMarkdown,
 [data-testid="stSidebar"] .stCaption {
@@ -67,7 +64,7 @@ st.markdown("""
     font-weight: 600 !important;
 }
 
-/* Force button text and inner elements to use dark green */
+/* Button text */
 [data-testid="stSidebar"] .stButton > button *,
 [data-testid="stSidebar"] .stButton > button p,
 [data-testid="stSidebar"] .stButton > button span,
@@ -168,8 +165,11 @@ def render_assessment(data):
 
     crop = html.escape(str(data["crop"]))
     soil_moisture = html.escape(str(data["soil_moisture"]))
+    temperature = html.escape(str(data["temperature"]))
     rainfall = html.escape(str(data["rainfall"]))
+    forecast = html.escape(str(data["forecast"]))
     decision = html.escape(str(data["decision"]))
+    suggested_time = html.escape(str(data["suggested_time"]))
     reason = html.escape(str(data["reason"]))
 
     st.markdown("### 🌿 Irrigation Assessment")
@@ -183,7 +183,10 @@ def render_assessment(data):
             <hr>
             <b>Crop:</b> {crop}<br><br>
             <b>Soil moisture:</b> {soil_moisture}<br><br>
+            <b>Temperature:</b> {temperature}<br><br>
             <b>Expected rainfall:</b> {rainfall}<br><br>
+            <b>Mock weather forecast:</b> {forecast}<br><br>
+            <b>Suggested irrigation time:</b> {suggested_time}<br><br>
             <div class="result-reason">
                 <b>Why this recommendation?</b><br>
                 {reason}
@@ -367,16 +370,34 @@ elif page == "Irrigation Assistant":
                         "crop",
                         state.get("crop", "Not provided")
                     ),
-                    "soil_moisture": (
-                        str(state.get("soil_moisture", "Not provided")) +
-                        ("%" if "soil_moisture" in state else "")
+                    "soil_moisture": result.get(
+                        "soil moisture",
+                        "Not provided"
                     ),
-                    "rainfall": (
-                        str(state.get("rainfall", "Not provided")) +
-                        (" mm" if "rainfall" in state else "")
+                    "temperature": result.get(
+                        "temperature",
+                        "Not provided"
                     ),
-                    "decision": result.get("decision", "Assessment"),
-                    "reason": result.get("reason", "")
+                    "rainfall": result.get(
+                        "expected rainfall",
+                        "Not provided"
+                    ),
+                    "forecast": result.get(
+                        "mock weather forecast",
+                        "Not available"
+                    ),
+                    "decision": result.get(
+                        "decision",
+                        "Assessment"
+                    ),
+                    "suggested_time": result.get(
+                        "suggested irrigation time",
+                        "Not available"
+                    ),
+                    "reason": result.get(
+                        "reason",
+                        ""
+                    )
                 }
 
                 render_assessment(assessment)
